@@ -1,10 +1,26 @@
+/**
+ * Browser cookie extraction shared by all three marketplace clients.
+ *
+ * Reads the Chrome/Edge cookie SQLite DB directly (no browser at runtime)
+ * and decrypts values with the platform key store: Keychain on macOS,
+ * DPAPI via PowerShell on Windows, fixed "peanuts" password on Linux.
+ */
 import crypto from "node:crypto";
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import Database from "better-sqlite3";
-import type { FacebookCookie } from "./types.js";
+
+export interface BrowserCookie {
+  host: string;
+  name: string;
+  value: string;
+  path: string;
+  expires: number;
+  secure: boolean;
+  httpOnly: boolean;
+}
 
 const CHROME_SALT = "saltysalt";
 const CHROME_ITERATIONS = 1003;
@@ -207,7 +223,7 @@ function decryptGcm(encrypted: Buffer, key: Buffer): string {
 export function extractChromeCookies(
   domain: string,
   profile = "Default"
-): FacebookCookie[] {
+): BrowserCookie[] {
   const userDataDirs = getBrowserUserDataDirs();
   let cookiePath: string | null = null;
   let userDataDir = "";
@@ -328,7 +344,7 @@ export function extractChromeCookies(
   }
 }
 
-export function cookiesToHeader(cookies: FacebookCookie[]): string {
+export function cookiesToHeader(cookies: BrowserCookie[]): string {
   return cookies
     .map((c) => {
       // Strip non-Latin1 chars — fetch rejects them in Cookie headers
@@ -339,7 +355,7 @@ export function cookiesToHeader(cookies: FacebookCookie[]): string {
 }
 
 export function getCookieValue(
-  cookies: FacebookCookie[],
+  cookies: BrowserCookie[],
   name: string
 ): string | undefined {
   return cookies.find((c) => c.name === name)?.value;

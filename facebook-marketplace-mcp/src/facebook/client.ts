@@ -8,11 +8,10 @@ import {
   extractChromeCookies,
   cookiesToHeader,
   getCookieValue,
-} from "./auth.js";
+} from "../auth.js";
 import {
   MARKETPLACE_SEARCH_DOC_ID,
   LOCATION_SEARCH_DOC_ID,
-  LISTING_DETAIL_DOC_ID,
   buildSearchVariables,
   buildLocationSearchVariables,
 } from "./queries.js";
@@ -228,16 +227,8 @@ export class FacebookClient {
   }
 
   async getListingDetail(listingId: string): Promise<MarketplaceListingDetail> {
-    // If we have a doc_id for listing detail, use GraphQL
-    if (LISTING_DETAIL_DOC_ID) {
-      const data = await this.graphqlRequest(LISTING_DETAIL_DOC_ID, {
-        targetId: listingId,
-      });
-      // Parse response (would need a dedicated parser)
-      return data as MarketplaceListingDetail;
-    }
-
-    // Fallback: fetch the listing page directly and parse embedded data
+    // Listing detail has no stable doc_id — fetch the listing page and
+    // parse the embedded data instead.
     const session = await this.ensureSession();
     await this.rateLimiter.wait();
 

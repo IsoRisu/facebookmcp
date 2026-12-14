@@ -4,7 +4,7 @@ import type {
   VintedListing,
   VintedListingDetail,
 } from "./types.js";
-import { extractChromeCookies, cookiesToHeader } from "../facebook/auth.js";
+import { extractChromeCookies, cookiesToHeader } from "../auth.js";
 import { RateLimiter } from "../utils/rate-limit.js";
 
 const CATALOG_URL = "https://www.vinted.fi/catalog";

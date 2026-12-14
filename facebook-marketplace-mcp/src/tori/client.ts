@@ -5,7 +5,7 @@ import type {
   ToriListingDetail,
   ToriLocation,
 } from "./types.js";
-import { extractChromeCookies, cookiesToHeader } from "../facebook/auth.js";
+import { extractChromeCookies, cookiesToHeader } from "../auth.js";
 import { RateLimiter } from "../utils/rate-limit.js";
 
 const SEARCH_URL = "https://www.tori.fi/recommerce/forsale/search";

@@ -1,16 +1,17 @@
 {
-  "name": "facebook-marketplace-mcp",
-  "version": "1.0.0",
-  "description": "MCP server for Facebook Marketplace — direct GraphQL API access",
+  "name": "marketplace-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for three Finnish marketplaces — Facebook Marketplace (GraphQL), Tori.fi, and Vinted.fi (SSR parsing)",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "facebook-marketplace-mcp": "dist/index.js"
+    "marketplace-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
+    "test": "node --import tsx/esm --test tests/*.test.ts",
     "capture-queries": "tsx scripts/capture-queries.ts"
   },
   "dependencies": {

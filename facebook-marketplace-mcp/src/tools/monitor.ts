@@ -2,7 +2,10 @@ import { z } from "zod";
 import type { FacebookClient } from "../facebook/client.js";
 import type { ToriClient } from "../tori/client.js";
 import type { VintedClient } from "../vinted/client.js";
-import type { MonitorSite } from "../facebook/types.js";
+import type { SearchParams } from "../facebook/types.js";
+import type { ToriSearchParams } from "../tori/types.js";
+import type { VintedSearchParams } from "../vinted/types.js";
+import type { MonitorSite } from "../storage/monitors.js";
 import {
   addMonitor,
   loadMonitors,
@@ -157,14 +160,14 @@ export function createCheckMonitorsHandler(clients: {
         const searchResult =
           monitor.site === "tori"
             ? await clients.tori.searchListings(
-                monitor.params as unknown as import("../tori/types.js").ToriSearchParams
+                monitor.params as unknown as ToriSearchParams
               )
             : monitor.site === "vinted"
               ? await clients.vinted.searchListings(
-                  monitor.params as unknown as import("../vinted/types.js").VintedSearchParams
+                  monitor.params as unknown as VintedSearchParams
                 )
               : await clients.facebook.searchListings(
-                  monitor.params as unknown as import("../facebook/types.js").SearchParams
+                  monitor.params as unknown as SearchParams
                 );
         const newListings = searchResult.listings.filter(
           (l) => !monitor.seenIds.includes(l.id)

@@ -1,15 +1,7 @@
-export interface FacebookCookie {
-  host: string;
-  name: string;
-  value: string;
-  path: string;
-  expires: number;
-  secure: boolean;
-  httpOnly: boolean;
-}
+import type { BrowserCookie } from "../auth.js";
 
 export interface FacebookSession {
-  cookies: FacebookCookie[];
+  cookies: BrowserCookie[];
   cookieHeader: string;
   fbDtsg: string;
   lsd: string;
@@ -58,14 +50,3 @@ export interface SearchResult {
   endCursor: string | null;
 }
 
-export type MonitorSite = "facebook" | "tori" | "vinted";
-
-export interface SavedMonitor {
-  id: string;
-  name: string;
-  site: MonitorSite;
-  params: Record<string, unknown>;
-  seenIds: string[];
-  createdAt: string;
-  lastChecked: string | null;
-}

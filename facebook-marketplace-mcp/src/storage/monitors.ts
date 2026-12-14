@@ -2,10 +2,36 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import crypto from "node:crypto";
-import type { SavedMonitor, MonitorSite } from "../facebook/types.js";
 
-const STORAGE_DIR = path.join(os.homedir(), ".fb-marketplace");
+export type MonitorSite = "facebook" | "tori" | "vinted";
+
+export interface SavedMonitor {
+  id: string;
+  name: string;
+  site: MonitorSite;
+  params: Record<string, unknown>;
+  seenIds: string[];
+  createdAt: string;
+  lastChecked: string | null;
+}
+
+const STORAGE_DIR =
+  process.env.MONITORS_DIR ?? path.join(os.homedir(), ".marketplace-mcp");
 const MONITORS_FILE = path.join(STORAGE_DIR, "monitors.json");
+// Monitors saved before the project rename live in ~/.fb-marketplace.
+const LEGACY_MONITORS_FILE = path.join(
+  os.homedir(),
+  ".fb-marketplace",
+  "monitors.json"
+);
+
+function resolveMonitorsFile(): string | null {
+  if (fs.existsSync(MONITORS_FILE)) return MONITORS_FILE;
+  if (!process.env.MONITORS_DIR && fs.existsSync(LEGACY_MONITORS_FILE)) {
+    return LEGACY_MONITORS_FILE;
+  }
+  return null;
+}
 
 function ensureStorageDir() {
   if (!fs.existsSync(STORAGE_DIR)) {
@@ -15,11 +41,12 @@ function ensureStorageDir() {
 
 export function loadMonitors(): SavedMonitor[] {
   ensureStorageDir();
-  if (!fs.existsSync(MONITORS_FILE)) {
+  const file = resolveMonitorsFile();
+  if (!file) {
     return [];
   }
   try {
-    const data = fs.readFileSync(MONITORS_FILE, "utf-8");
+    const data = fs.readFileSync(file, "utf-8");
     const monitors: SavedMonitor[] = JSON.parse(data);
     // Monitors saved before site support default to facebook
     for (const m of monitors) {

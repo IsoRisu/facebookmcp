@@ -52,7 +52,7 @@ const vintedClient = new VintedClient({
 });
 
 const server = new McpServer({
-  name: "facebook-marketplace",
+  name: "marketplace",
   version: "1.1.0",
 });
 

@@ -5,14 +5,6 @@
 export const MARKETPLACE_SEARCH_DOC_ID = "41753320430933483";
 export const LOCATION_SEARCH_DOC_ID = "5585904654783609";
 
-// Listing detail uses a different approach — we extract the doc_id dynamically
-// or fall back to fetching the listing page and parsing embedded data.
-export let LISTING_DETAIL_DOC_ID = "";
-
-export function setListingDetailDocId(docId: string) {
-  LISTING_DETAIL_DOC_ID = docId;
-}
-
 export function buildSearchVariables(params: {
   query: string;
   latitude: number;
