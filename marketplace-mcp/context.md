@@ -6,19 +6,20 @@ Three marketplaces in one MCP server (no browser at runtime):
 - **Tori.fi** — SSR HTML parsing: search results come from a base64-encoded React Query dehydrated-state island (`<script type="application/json">` starting `eyJtdXRhdGlvbnMi`); item details from JSON-LD + `data-testid="object-address"` + seller-link regex
 - **Vinted.fi** — SSR HTML parsing: item grid via stable `data-testid` attributes (`product-item-id-{id}--image--img` / `--overlay-link`); item alt text carries title/brand/condition/price
 
-All three share `src/facebook/auth.ts` cookie extraction (domain-parameterized) and `src/utils/rate-limit.ts`.
+All three share `src/auth.ts` cookie extraction (domain-parameterized) and `src/utils/rate-limit.ts`.
 
 ## Key Files
 - `src/index.ts` — MCP server entry point (stdio transport), registers all tools
 - `src/facebook/client.ts` — GraphQL HTTP client, session management, token extraction
-- `src/facebook/auth.ts` — Chrome cookie extraction (SQLite + platform key decrypt: Keychain on macOS, DPAPI on Windows)
+- `src/auth.ts` — Chrome/Edge cookie extraction shared by all three clients (SQLite + platform key decrypt: Keychain on macOS, DPAPI on Windows)
 - `src/facebook/queries.ts` — Known `doc_id` values for Marketplace GraphQL operations
 - `src/facebook/parser.ts` — Response normalization for search results and listing details
 - `src/tori/client.ts` — Tori.fi fetch/parse client (search, listing detail, location codes)
 - `src/vinted/client.ts` — Vinted.fi fetch/parse client (search, listing detail)
 - `src/tools/` — MCP tool handlers (search, listing, location, tori, vinted, monitor)
-- `src/storage/monitors.ts` — JSON file persistence for saved search monitors (~/.fb-marketplace/); monitors carry a `site` field ("facebook" | "tori" | "vinted"), old monitors migrate to facebook
+- `src/storage/monitors.ts` — JSON file persistence for saved search monitors (`~/.marketplace-mcp/`, overridable with `MONITORS_DIR`; falls back to the legacy `~/.fb-marketplace/`); monitors carry a `site` field ("facebook" | "tori" | "vinted"), old monitors migrate to facebook
 - `scripts/capture-queries.ts` — Playwright-based script to discover new GraphQL doc_ids
+- `tests/` — Node test-runner suite (`npm test`): parsers, auth, rate limiter, monitor storage, and fetch-stubbed client integration tests for all three sites
 
 ## Fragility Points
 - `doc_id` values change when Facebook deploys (use capture-queries script to update)

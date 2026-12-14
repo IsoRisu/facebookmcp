@@ -18,25 +18,26 @@ Facebook's web client makes all Marketplace requests as `POST /api/graphql/` wit
 
 ```bash
 git clone <this-repo>
-cd facebook-marketplace-mcp
+cd marketplace-mcp
 npm install
 npm run build
+npm test
 ```
 
-## Setup with Claude Code
+## Setup with your MCP client (Claude Code, Qwen Code, …)
 
 ```bash
-claude mcp add facebook-marketplace -- node /path/to/facebook-marketplace-mcp/dist/index.js
+claude mcp add marketplace -- node /path/to/marketplace-mcp/dist/index.js
 ```
 
-Or add to your Claude Code config manually:
+Or add to your client config manually:
 
 ```json
 {
   "mcpServers": {
-    "facebook-marketplace": {
+    "marketplace": {
       "command": "node",
-      "args": ["/path/to/facebook-marketplace-mcp/dist/index.js"],
+      "args": ["/path/to/marketplace-mcp/dist/index.js"],
       "env": {
         "CHROME_PROFILE": "Default"
       }
@@ -138,6 +139,18 @@ Delete a saved monitor.
 |-------------|---------|-------------|
 | `CHROME_PROFILE` | `Default` | Browser profile directory name |
 | `CHROME_USER_DATA` | auto-detected | Browser user-data directory; skips the auto-detection order (Chrome → Chrome for Testing → Edge on Windows) |
+| `MONITORS_DIR` | `~/.marketplace-mcp` | Where saved monitors are persisted (`monitors.json`). Monitors from before the project rename are still read from the legacy `~/.fb-marketplace/` location |
+
+## Tests
+
+```bash
+npm test
+```
+
+Runs the suite in `tests/` with Node's built-in test runner (`node --test` + tsx):
+parser unit tests, cookie extraction against a fake Chrome user-data dir,
+rate limiter timing, monitor storage lifecycle (including the legacy fallback),
+and fetch-stubbed integration tests for all three marketplace clients.
 
 ## Updating GraphQL Queries
 
