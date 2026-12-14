@@ -1,0 +1,79 @@
+[
+  {
+    "docId": "30490682177198168",
+    "operationName": "unknown",
+    "variables": "{}",
+    "responsePreview": "{\"data\":{\"get_sleep_mode_info\":{\"is_night_mode_ui_enabled\":false},\"xfb_youth_regulatory_config_platform\":{\"is_acting_teen_page_owned_by_yrp\":false,\"blocking_screen_configs\":[],\"night_mode_blocking_screen_configs\":[],\"school_mode_screen_configs\":[],\"toast_configs\":[],\"query_configs_by_handler\":[]}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889552108,\"time_at_flush_ms\":1796889552137},\"is_final\":true}}",
+    "timestamp": 1796889552184
+  },
+  {
+    "docId": "9713919638685405",
+    "operationName": "unknown",
+    "variables": "{}",
+    "responsePreview": "{\"data\":{\"viewer\":{\"video_settings\":{\"autoplay_setting_www\":\"default_autoplay\"}}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889552128,\"time_at_flush_ms\":1796889552157},\"is_final\":true}}",
+    "timestamp": 1796889552206
+  },
+  {
+    "docId": "40106045909008763",
+    "operationName": "unknown",
+    "variables": "{}",
+    "responsePreview": "{\"data\":{\"fx_feta_settings\":{\"is_user_upgraded_to_feta\":true}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889552258,\"time_at_flush_ms\":1796889552288},\"is_final\":true}}",
+    "timestamp": 1796889552349
+  },
+  {
+    "docId": "25961980840158091",
+    "operationName": "unknown",
+    "variables": "{\"__relay_internal__pv__MWEBNewUserOnboardingShouldLoadUpsellsrelayprovider\":false}",
+    "responsePreview": "{\"data\":{\"xfb_backup\":{\"virtual_devices\":[{\"client_generated_id\":\"vU8gqxukA1t5yuK45AZLiQ==\",\"device_type\":\"KEYCHAIN\",\"id\":\"1607740100668703\"},{\"client_generated_id\":\"5LWLZPOq8tDkJ8i6oa3Jxw==\",\"device_type\":\"ICLOUD_KEYCHAIN\",\"id\":\"1324930708949645\"},{\"client_generated_id\":\"ScWhS+HdHUCB9l7wdiUOuA==\",\"device_type\":\"KEYCHAIN\",\"id\":\"1191859092256808\"},{\"client_generated_id\":\"llDIbZsNYSSn3VB5eywOMQ==\",\"device_type\":\"HSM\",\"id\":\"1191859088923475\"}],\"has_otc_eligible_devices\":false,\"id\":\"1191859055590145\",\"__typename\":\"XFBEncryptedBackup\"},\"viewer\":{\"messenger_default_encrypted_backup\":{\"vesta_user_info\":{\"attempts_remaining\":10,\"is_registered\":true,\"login_timeout_remaining_secs\":null}},\"if_viewer_can_see_messenger_eb_auto_eb_upsells\":null,\"jewel_qp\":{\"nodes\":[]}}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889552242,\"time_at_flush_ms\":1796889552631},\"is_final\":false}}\r\n                                                                                                                                    {\"label\":\"MWEncryptedBackupsJewelNuxWrapper_query$defer$MWEncryptedBackupsThreadListRestoreQPWrapperDeferred_query\",\"path\":[],\"data\":{\"xfb_backup\":{\"last_sync_time\":1762690857,\"id\":\"1191859055590145\"}},\"extensions\":{\"is_final\":false}}\r\n                                                                                                                                                                                                                                                ",
+    "timestamp": 1796889552814
+  },
+  {
+    "docId": "26996952523264441",
+    "operationName": "unknown",
+    "variables": "{}",
+    "responsePreview": "{\"data\":{\"xfb_ohai_configurations\":{\"ohai_configs\":[{\"key_id\":170,\"public_key\":\"0cbcaaf45c272d8d6351ccca42b45e2233a6e8bed3268a2243d0d5f6760e8b59\",\"kem_id\":32,\"kdf_id\":1,\"aead_id\":1,\"expiration_date\":\"1798031856\"},{\"key_id\":169,\"public_key\":\"bc5a110ab565ec6c021623af5c187ba7ebc6a7c05625958bd218f12551ff7321\",\"kem_id\":32,\"kdf_id\":1,\"aead_id\":1,\"expiration_date\":\"1797419864\"}]}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889552818,\"time_at_flush_ms\":1796889552848},\"is_final\":true}}",
+    "timestamp": 1796889552892
+  },
+  {
+    "docId": "25220416984279164",
+    "operationName": "unknown",
+    "variables": "{}",
+    "responsePreview": "{\"data\":{\"xfb_backup\":{\"id\":\"1191859055590145\",\"backup_tenancy\":\"PRODUCTION\",\"is_user_opted_out\":false,\"has_otc_eligible_devices\":false,\"encryption_management_delegator_id\":null,\"virtual_devices\":[{\"client_generated_id\":\"vU8gqxukA1t5yuK45AZLiQ==\",\"device_type\":\"KEYCHAIN\",\"device_created_on\":\"Apple iPhone 16e\",\"creation_time\":1768731399,\"migration_status\":\"DOES_NOT_REQUIRE_MIGRATION\",\"id\":\"1607740100668703\"},{\"client_generated_id\":\"5LWLZPOq8tDkJ8i6oa3Jxw==\",\"device_type\":\"ICLOUD_KEYCHAIN\",\"device_created_on\":\"Apple iPhone SE (2022)\",\"creation_time\":1736171569,\"migration_status\":\"DOES_NOT_REQUIRE_MIGRATION\",\"id\":\"1324930708949645\"},{\"client_generated_id\":\"ScWhS+HdHUCB9l7wdiUOuA==\",\"device_type\":\"KEYCHAIN\",\"device_created_on\":\"Apple iPhone SE (2022)\",\"creation_time\":1718735739,\"migration_status\":\"DOES_NOT_REQUIRE_MIGRATION\",\"id\":\"1191859092256808\"},{\"client_generated_id\":\"llDIbZsNYSSn3VB5eywOMQ==\",\"device_type\":\"HSM\",\"device_created_on\":\"Apple iPhone SE (2022)\",\"creation_time\":1718735738,\"migration_status\":\"DOES_NOT_REQUIRE_MIGRATION\",\"id\":\"1191859088923475\"}],\"devices\":{\"edges\":[{\"node\":{\"id\":\"1607064177402962\"}},{\"node\":{\"id\":\"1547739410002106\"}},{\"node\":{\"id\":\"1353545332754849\"}},{\"node\":{\"id\":\"1340218824087500\"}},{\"node\":{\"id\":\"1191859052256812\"}}]}},\"xfb_eb_user_preferences\":{\"onboarding_decision\":\"STORE_ON_DEVICE_ONLY\",\"id\":\"7633419950075797\"}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889552882,\"time_at_flush_ms\":1796889552923},\"is_final\":true}}",
+    "timestamp": 1796889553002
+  },
+  {
+    "docId": "9989124061109700",
+    "operationName": "unknown",
+    "variables": "{}",
+    "responsePreview": "{\"data\":{\"viewer\":{\"call_blocked_until\":0}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889553013,\"time_at_flush_ms\":1796889553046},\"is_final\":true}}",
+    "timestamp": 1796889553122
+  },
+  {
+    "docId": "27797631676573850",
+    "operationName": "unknown",
+    "variables": "{\"first\":2000}",
+    "responsePreview": "{\"data\":{\"viewer\":{\"bootstrap_keywords\":{\"edges\":[{\"node\":{\"keyword_text\":\"4k\",\"item_logging_id\":\"2026-12-09:t8rjGx\",\"item_logging_info\":\"{\\\"source\\\":\\\"entity_bootstrap_unknown_suggestion\\\",\\\"kwEntConnected\\\":true,\\\"category\\\":\\\"unknown\\\",\\\"kwEntId\\\":4187084430505656988,\\\"kwEntIds\\\":[4187084430505656988],\\\"suggestion_keys\\\":{\\\"keys\\\":[],\\\"default_key\\\":\\\"-6298983912796835014\\\",\\\"tier\\\":0},\\\"explainability_code\\\":1,\\\"features\\\":{\\\"16171\\\":1,\\\"16082\\\":16171,\\\"16178\\\":1,\\\"16173\\\":0.43266307423231,\\\"91043\\\":1,\\\"90684\\\":1}}\",\"sts_info\":null,\"suggestion_keys\":{\"tier\":0,\"keys\":[],\"default_key\":\"-6298983912796835014\"}}},{\"node\":{\"keyword_text\":\"luckiefun's sushibuffet\",\"item_logging_id\":\"2026-12-09:OPNHjK\",\"item_logging_info\":\"{\\\"source\\\":\\\"entity_bootstrap_unknown_suggestion\\\",\\\"kwEntConnected\\\":true,\\\"category\\\":\\\"unknown\\\",\\\"kwEntId\\\":1389207631608809048,\\\"kwEntIds\\\":[1389207631608809048],\\\"suggestion_keys\\\":{\\\"keys\\\":[],\\\"default_key\\\":\\\"4855475986595607858\\\",\\\"tier\\\":0},\\\"explainability_code\\\":1,\\\"features\\\":{\\\"16171\\\":1,\\\"16082\\\":16171,\\\"16178\\\":1,\\\"16173\\\":0.43241881473811,\\\"91043\\\":1,\\\"90684\\\":1}}\",\"sts_info\":null,\"suggestion_keys\":{\"tier\":0,\"keys\":[],\"default_key\":\"4855475986595607858\"}}},{\"node\":{\"keyword_text\":\"t\\u00f6\\u00f6l\\u00f6 kierr\\u00e4tt\\u00e4\\u00e4\",\"item_logging_id\":\"2026-12-09:ho85C0\",\"item_logging_info\":\"{\\\"source\\\":\\\"entity_bootstrap_connected_group_suggestion\\\",\\\"kwEntConnected\\\":true,\\\"category\\\":\\\"group\\\",\\\"kwEntId\\\":1517488068473039,\\\"kwEntIds\\\":[151748806",
+    "timestamp": 1796889553123
+  },
+  {
+    "docId": "9948369021930229",
+    "operationName": "unknown",
+    "variables": "{\"id\":\"100008474134782\"}",
+    "responsePreview": "{\"data\":{\"user\":{\"message_capabilities2_str\":\"252060841678536960\",\"id\":\"100008474134782\"}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889553044,\"time_at_flush_ms\":1796889553080},\"is_final\":true}}",
+    "timestamp": 1796889553125
+  },
+  {
+    "docId": "29547944548227143",
+    "operationName": "unknown",
+    "variables": "{\"integration_point_id\":\"2673783352943916\",\"survey_context_data\":[],\"scale\":1,\"session_id\":null}",
+    "responsePreview": "{\"data\":{\"survey_integration_point\":{\"survey_session\":null,\"id\":\"2673783352943916\"}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889567071,\"time_at_flush_ms\":1796889567107},\"is_final\":true}}",
+    "timestamp": 1796889567149
+  },
+  {
+    "docId": "24438951589125380",
+    "operationName": "unknown",
+    "variables": "{\"input\":{\"frx\":{\"context\":\"{\\\"session_id\\\":\\\"eb15fa90-f076-4875-b12d-39885b76138a\\\",\\\"type\\\":2,\\\"story_location\\\":\\\"marketplace_pdp\\\",\\\"entry_point\\\":\\\"report_button\\\",\\\"reportable_ent_token\\\":\\\"1747351499670009\\\"}\",\"frx_menu_item_loaded\":\"dsa\",\"product_attribution\":\"CometMarketplaceHoistedPermalinkContentContainer.react,comet.marketplace.item,via_cold_start,1796889568561,502767,1606854132932955,,\"},\"actor_id\":\"100008474134782\",\"client_mutation_id\":\"1\"}}",
+    "responsePreview": "{\"data\":{\"cix_log\":{\"__typename\":\"CIXLoggerOutput\"}},\"extensions\":{\"server_metadata\":{\"request_start_time_ms\":1796889569081,\"time_at_flush_ms\":1796889569208},\"is_final\":true}}",
+    "timestamp": 1796889569265
+  }
+]
