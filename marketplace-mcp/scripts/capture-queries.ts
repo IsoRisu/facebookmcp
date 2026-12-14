@@ -6,9 +6,7 @@
  * Launches a browser, navigates Facebook Marketplace, and intercepts
  * GraphQL requests to discover current doc_id values.
  *
- * Prerequisites:
- *   npm install -D playwright
- *   npx playwright install chromium
+ * Prerequisite (one-time): npx playwright install chromium
  *
  * Usage:
  *   npm run capture-queries
@@ -24,7 +22,7 @@
 import { chromium } from "playwright";
 import path from "node:path";
 import fs from "node:fs";
-import { getBrowserUserDataDirs } from "../src/facebook/auth.js";
+import { getBrowserUserDataDirs } from "../src/auth.js";
 
 const CHROME_USER_DATA =
   getBrowserUserDataDirs().find((d) => fs.existsSync(d)) ??

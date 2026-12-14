@@ -7,9 +7,7 @@ import type {
 export function parseSearchResponse(data: unknown): SearchResult {
   try {
     const root = data as any;
-    const feedUnits =
-      root?.data?.marketplace_search?.feed_units ??
-      root?.data?.marketplace_search?.feed_units;
+    const feedUnits = root?.data?.marketplace_search?.feed_units;
 
     if (!feedUnits) {
       return { listings: [], hasNextPage: false, endCursor: null };

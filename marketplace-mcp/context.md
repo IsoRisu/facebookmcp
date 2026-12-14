@@ -6,7 +6,7 @@ Three marketplaces in one MCP server (no browser at runtime):
 - **Tori.fi** — SSR HTML parsing: search results come from a base64-encoded React Query dehydrated-state island (`<script type="application/json">` starting `eyJtdXRhdGlvbnMi`); item details from JSON-LD + `data-testid="object-address"` + seller-link regex
 - **Vinted.fi** — SSR HTML parsing: item grid via stable `data-testid` attributes (`product-item-id-{id}--image--img` / `--overlay-link`); item alt text carries title/brand/condition/price
 
-All three share `src/auth.ts` cookie extraction (domain-parameterized) and `src/utils/rate-limit.ts`.
+All three share `src/auth.ts` cookie extraction (domain-parameterized) and `src/utils/rate-limit.ts`. Tori and Vinted additionally share `src/utils/fetch-html.ts` (identical browser headers + fetch/error pattern).
 
 ## Key Files
 - `src/index.ts` — MCP server entry point (stdio transport), registers all tools

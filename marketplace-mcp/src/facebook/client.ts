@@ -269,8 +269,4 @@ export class FacebookClient {
     }
   }
 
-  clearSession() {
-    this.session = null;
-    this.reqCounter = 0;
-  }
 }

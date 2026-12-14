@@ -58,7 +58,7 @@ export function loadMonitors(): SavedMonitor[] {
   }
 }
 
-export function saveMonitors(monitors: SavedMonitor[]) {
+function saveMonitors(monitors: SavedMonitor[]) {
   ensureStorageDir();
   fs.writeFileSync(MONITORS_FILE, JSON.stringify(monitors, null, 2));
 }

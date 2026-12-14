@@ -12,11 +12,11 @@ export const searchListingsSchema = {
   min_price: z
     .number()
     .optional()
-    .describe("Minimum price filter in dollars"),
+    .describe("Minimum price filter (local currency)"),
   max_price: z
     .number()
     .optional()
-    .describe("Maximum price filter in dollars"),
+    .describe("Maximum price filter (local currency)"),
   category: z
     .string()
     .optional()

@@ -57,8 +57,8 @@ Search Marketplace by query, location, and filters.
 | `latitude` | number | yes | Latitude of search center |
 | `longitude` | number | yes | Longitude of search center |
 | `radius_km` | number | no | Search radius (default: 50) |
-| `min_price` | number | no | Min price in dollars |
-| `max_price` | number | no | Max price in dollars |
+| `min_price` | number | no | Min price (local currency) |
+| `max_price` | number | no | Max price (local currency) |
 | `category` | string | no | Category ID |
 | `limit` | number | no | Max results (default: 20) |
 
@@ -157,8 +157,7 @@ and fetch-stubbed integration tests for all three marketplace clients.
 Facebook rotates their `doc_id` values on deploys. If searches stop working:
 
 ```bash
-npm install -D playwright
-npx playwright install chromium
+npx playwright install chromium   # one-time browser download
 npm run capture-queries
 ```
 

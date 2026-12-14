@@ -7,12 +7,10 @@ import type {
 } from "./types.js";
 import { extractChromeCookies, cookiesToHeader } from "../auth.js";
 import { RateLimiter } from "../utils/rate-limit.js";
+import { fetchHtmlPage } from "../utils/fetch-html.js";
 
 const SEARCH_URL = "https://www.tori.fi/recommerce/forsale/search";
 const ITEM_URL = "https://www.tori.fi/recommerce/forsale/item";
-
-const USER_AGENT =
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36";
 
 const CONDITION_LABELS: Record<string, string> = {
   NewCondition: "Uusi / New",
@@ -82,21 +80,7 @@ export class ToriClient {
 
   private async fetchHtml(url: string): Promise<string> {
     await this.rateLimiter.wait();
-    const cookie = this.loadCookies();
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent": USER_AGENT,
-        "Accept-Language": "fi-FI,fi;q=0.9,en;q=0.8",
-        Accept:
-          "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-        ...(cookie ? { Cookie: cookie } : {}),
-      },
-      redirect: "follow",
-    });
-    if (!res.ok) {
-      throw new Error(`Tori.fi request failed: ${res.status} ${res.statusText}`);
-    }
-    return res.text();
+    return fetchHtmlPage(url, this.loadCookies(), "Tori.fi");
   }
 
   /** Decode Tori's base64 React Query dehydrated state island. */

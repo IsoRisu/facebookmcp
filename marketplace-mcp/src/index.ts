@@ -36,20 +36,14 @@ import {
   createListMonitorsHandler,
 } from "./tools/monitor.js";
 
-const client = new FacebookClient({
+const clientOptions = {
   maxRequestsPerMinute: 3,
   chromeProfile: process.env.CHROME_PROFILE ?? "Default",
-});
+};
 
-const toriClient = new ToriClient({
-  maxRequestsPerMinute: 3,
-  chromeProfile: process.env.CHROME_PROFILE ?? "Default",
-});
-
-const vintedClient = new VintedClient({
-  maxRequestsPerMinute: 3,
-  chromeProfile: process.env.CHROME_PROFILE ?? "Default",
-});
+const client = new FacebookClient(clientOptions);
+const toriClient = new ToriClient(clientOptions);
+const vintedClient = new VintedClient(clientOptions);
 
 const server = new McpServer({
   name: "marketplace",

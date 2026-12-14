@@ -49,4 +49,3 @@ export interface SearchResult {
   hasNextPage: boolean;
   endCursor: string | null;
 }
-
