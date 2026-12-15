@@ -17,15 +17,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # windows-2022 (not windows-latest): better-sqlite3 v13 has no win32
+        # prebuilds, so node-gyp must build from source — and node-gyp 11.x
+        # does not recognize the VS 18 toolset on the windows-latest image.
+        os: [ubuntu-latest, windows-2022]
         node: [22]
     defaults:
       run:
         working-directory: marketplace-mcp
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
