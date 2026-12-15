@@ -169,8 +169,9 @@ export function createCheckMonitorsHandler(clients: {
               : await clients.facebook.searchListings(
                   monitor.params as unknown as SearchParams
                 );
+        const seen = new Set(monitor.seenIds);
         const newListings = searchResult.listings.filter(
-          (l) => !monitor.seenIds.includes(l.id)
+          (l) => !seen.has(l.id)
         );
 
         if (newListings.length > 0) {
@@ -179,16 +180,16 @@ export function createCheckMonitorsHandler(clients: {
             newListings.map((l) => l.id)
           );
 
+          // One compact line per listing: title, price, location, URL.
           const listingSummary = newListings
             .map((l, i) => {
-              const loc =
-                "location" in l ? (l.location as string) : "";
-              return `  ${i + 1}. **${l.title}** — ${l.price}${loc ? `\n     📍 ${loc}` : ""}\n     🔗 ${l.url}`;
+              const loc = "location" in l ? (l.location as string) : "";
+              return `  ${i + 1}. ${l.title} — ${l.price}${loc ? ` | ${loc}` : ""} | ${l.url}`;
             })
-            .join("\n\n");
+            .join("\n");
 
           results.push(
-            `### 🔔 ${monitor.name} — ${newListings.length} new listing(s)\n\n${listingSummary}`
+            `### ${monitor.name} — ${newListings.length} new listing(s)\n${listingSummary}`
           );
         } else {
           updateMonitorSeenIds(monitor.name, []);

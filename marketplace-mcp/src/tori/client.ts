@@ -5,9 +5,9 @@ import type {
   ToriListingDetail,
   ToriLocation,
 } from "./types.js";
-import { extractChromeCookies, cookiesToHeader } from "../auth.js";
 import { RateLimiter } from "../utils/rate-limit.js";
 import { fetchHtmlPage } from "../utils/fetch-html.js";
+import { createLazyCookieLoader } from "../utils/lazy-cookies.js";
 
 const SEARCH_URL = "https://www.tori.fi/recommerce/forsale/search";
 const ITEM_URL = "https://www.tori.fi/recommerce/forsale/item";
@@ -54,28 +54,17 @@ interface ToriStateQuery {
 }
 
 export class ToriClient {
-  private cookieHeader: string | null = null;
-  private cookiesLoaded = false;
+  private loadCookies: () => string | null;
   private rateLimiter: RateLimiter;
-  private chromeProfile: string;
 
   constructor(
     options: { maxRequestsPerMinute?: number; chromeProfile?: string } = {}
   ) {
     this.rateLimiter = new RateLimiter(options.maxRequestsPerMinute ?? 10);
-    this.chromeProfile = options.chromeProfile ?? "Default";
-  }
-
-  private loadCookies(): string | null {
-    if (this.cookiesLoaded) return this.cookieHeader;
-    this.cookiesLoaded = true;
-    try {
-      const cookies = extractChromeCookies("tori.fi", this.chromeProfile);
-      this.cookieHeader = cookies.length > 0 ? cookiesToHeader(cookies) : null;
-    } catch {
-      this.cookieHeader = null;
-    }
-    return this.cookieHeader;
+    this.loadCookies = createLazyCookieLoader(
+      "tori.fi",
+      options.chromeProfile ?? "Default"
+    );
   }
 
   private async fetchHtml(url: string): Promise<string> {

@@ -4,9 +4,9 @@ import type {
   VintedListing,
   VintedListingDetail,
 } from "./types.js";
-import { extractChromeCookies, cookiesToHeader } from "../auth.js";
 import { RateLimiter } from "../utils/rate-limit.js";
 import { fetchHtmlPage } from "../utils/fetch-html.js";
+import { createLazyCookieLoader } from "../utils/lazy-cookies.js";
 
 const CATALOG_URL = "https://www.vinted.fi/catalog";
 const ITEMS_URL = "https://www.vinted.fi/items";
@@ -15,33 +15,20 @@ const stripTags = (s: string) =>
   s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 export class VintedClient {
-  private cookieHeader: string | null = null;
-  private cookiesLoaded = false;
+  private loadCookies: () => string | null;
   private rateLimiter: RateLimiter;
-  private chromeProfile: string;
 
   constructor(
     options: { maxRequestsPerMinute?: number; chromeProfile?: string } = {}
   ) {
     this.rateLimiter = new RateLimiter(options.maxRequestsPerMinute ?? 10);
-    this.chromeProfile = options.chromeProfile ?? "Default";
-  }
-
-  private loadCookies(): string | null {
-    if (this.cookiesLoaded) return this.cookieHeader;
-    this.cookiesLoaded = true;
-    try {
-      const cookies = extractChromeCookies("vinted.fi", this.chromeProfile);
-      // Logged-in auth tokens make Vinted serve a client-side session-refresh
-      // page instead of the SSR catalog, so send only the rest.
-      const safe = cookies.filter(
-        (c) => c.name !== "access_token_web" && c.name !== "refresh_token_web"
-      );
-      this.cookieHeader = safe.length > 0 ? cookiesToHeader(safe) : null;
-    } catch {
-      this.cookieHeader = null;
-    }
-    return this.cookieHeader;
+    // Logged-in auth tokens make Vinted serve a client-side session-refresh
+    // page instead of the SSR catalog, so send only the rest.
+    this.loadCookies = createLazyCookieLoader(
+      "vinted.fi",
+      options.chromeProfile ?? "Default",
+      (c) => c.name !== "access_token_web" && c.name !== "refresh_token_web"
+    );
   }
 
   private async fetchHtml(url: string): Promise<string> {

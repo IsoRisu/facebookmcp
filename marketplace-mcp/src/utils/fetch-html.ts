@@ -2,9 +2,7 @@
  * Shared HTML fetch for the SSR-scraping clients (Tori.fi, Vinted.fi).
  * FacebookClient keeps its own header set because it speaks GraphQL.
  */
-
-const USER_AGENT =
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36";
+import { USER_AGENT } from "./user-agent.js";
 
 export async function fetchHtmlPage(
   url: string,

@@ -17,16 +17,13 @@ import {
 } from "./queries.js";
 import { parseSearchResponse, parseListingDetailFromPage } from "./parser.js";
 import { RateLimiter } from "../utils/rate-limit.js";
+import { USER_AGENT } from "../utils/user-agent.js";
 
 const GRAPHQL_URL = "https://www.facebook.com/api/graphql/";
 const MARKETPLACE_URL = "https://www.facebook.com/marketplace/";
 
-const PLATFORM_TOKEN =
-  process.platform === "win32"
-    ? "Windows NT 10.0; Win64; x64"
-    : process.platform === "darwin"
-      ? "Macintosh; Intel Mac OS X 10_15_7"
-      : "X11; Linux x86_64";
+const HTML_ACCEPT =
+  "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8";
 
 const SEC_CH_UA_PLATFORM =
   process.platform === "win32"
@@ -34,8 +31,6 @@ const SEC_CH_UA_PLATFORM =
     : process.platform === "darwin"
       ? "macOS"
       : "Linux";
-
-const USER_AGENT = `Mozilla/5.0 (${PLATFORM_TOKEN}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36`;
 
 const BROWSER_HEADERS: Record<string, string> = {
   "User-Agent": USER_AGENT,
@@ -114,8 +109,7 @@ export class FacebookClient {
       headers: {
         ...BROWSER_HEADERS,
         Cookie: cookieHeader,
-        Accept:
-          "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        Accept: HTML_ACCEPT,
       },
       redirect: "follow",
     });
@@ -160,7 +154,8 @@ export class FacebookClient {
 
   private async graphqlRequest(
     docId: string,
-    variables: Record<string, unknown>
+    variables: Record<string, unknown>,
+    retried = false
   ): Promise<unknown> {
     const session = await this.ensureSession();
     await this.rateLimiter.wait();
@@ -196,9 +191,14 @@ export class FacebookClient {
     });
 
     if (res.status === 401 || res.status === 403) {
-      // Session expired — clear and retry once
+      // Session expired — rebuild it and retry once so the caller self-heals.
+      if (retried) {
+        throw new Error(
+          "Session expired. Re-initializing on next request."
+        );
+      }
       this.session = null;
-      throw new Error("Session expired. Re-initializing on next request.");
+      return this.graphqlRequest(docId, variables, true);
     }
 
     if (!res.ok) {
@@ -237,8 +237,7 @@ export class FacebookClient {
       headers: {
         ...BROWSER_HEADERS,
         Cookie: session.cookieHeader,
-        Accept:
-          "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        Accept: HTML_ACCEPT,
       },
       redirect: "follow",
     });
@@ -257,16 +256,12 @@ export class FacebookClient {
     const variables = buildLocationSearchVariables(query);
     const data = await this.graphqlRequest(LOCATION_SEARCH_DOC_ID, variables);
 
-    try {
-      const results = (data as any)?.data?.city_street_search?.street_results?.edges ?? [];
-      return results.map((edge: any) => ({
-        name: edge.node?.single_line_address ?? edge.node?.subtitle ?? "Unknown",
-        latitude: edge.node?.location?.latitude ?? 0,
-        longitude: edge.node?.location?.longitude ?? 0,
-      }));
-    } catch {
-      return [];
-    }
+    const results = (data as any)?.data?.city_street_search?.street_results?.edges ?? [];
+    return results.map((edge: any) => ({
+      name: edge.node?.single_line_address ?? edge.node?.subtitle ?? "Unknown",
+      latitude: edge.node?.location?.latitude ?? 0,
+      longitude: edge.node?.location?.longitude ?? 0,
+    }));
   }
 
 }

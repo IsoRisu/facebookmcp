@@ -106,3 +106,39 @@ test("searchListings replays the GraphQL request and parses the response", async
     60.1
   );
 });
+
+test("graphqlRequest rebuilds the session and retries once on 401", async (t) => {
+  withUserDataDir(t, makeFakeUserDataDir([["c_user", "42"]], ".facebook.com"));
+
+  let graphqlCalls = 0;
+  (globalThis as any).fetch = async (url: string) => {
+    if (url === "https://www.facebook.com/marketplace/") {
+      return { ok: true, status: 200, statusText: "OK", text: async () => MARKETPLACE_HTML };
+    }
+    graphqlCalls++;
+    if (graphqlCalls === 1) {
+      return { ok: false, status: 401, statusText: "Unauthorized", text: async () => "" };
+    }
+    const payload = {
+      data: {
+        marketplace_search: {
+          feed_units: { edges: [], page_info: { has_next_page: false, end_cursor: null } },
+        },
+      },
+    };
+    return { ok: true, status: 200, statusText: "OK", text: async () => JSON.stringify(payload) };
+  };
+
+  // High rate limit: the retry sequence makes 4 waits in one minute.
+  const client = new FacebookClient({ maxRequestsPerMinute: 10 });
+  const result = await client.searchListings({
+    query: "test",
+    latitude: 60.1,
+    longitude: 24.9,
+    radiusKm: 50,
+    limit: 20,
+  });
+
+  assert.equal(graphqlCalls, 2, "expired session should be retried once");
+  assert.equal(result.listings.length, 0);
+});
