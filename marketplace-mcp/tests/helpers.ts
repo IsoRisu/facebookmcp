@@ -21,16 +21,22 @@ export function makeFakeUserDataDir(
   fs.mkdirSync(profileDir, { recursive: true });
 
   const keyBytes = Buffer.from("k".repeat(32), "binary");
-  const protectedB64 = execSync(
-    `powershell -NoProfile -NonInteractive -Command "Add-Type -AssemblyName System.Security; ` +
-      `$b=[Convert]::FromBase64String('${keyBytes.toString("base64")}'); ` +
-      `$p=[System.Security.Cryptography.ProtectedData]::Protect($b,$null,` +
-      `[System.Security.Cryptography.DataProtectionScope]::CurrentUser); ` +
-      `[Convert]::ToBase64String($p)"`,
-    { stdio: ["pipe", "pipe", "pipe"] }
-  )
-    .toString()
-    .trim();
+  // DPAPI protect/unprotect only exists on Windows; other platforms read
+  // their key from Keychain (macOS) or the fixed "peanuts" password (Linux),
+  // so Local State is never consulted there — write the raw key instead.
+  const protectedB64 =
+    process.platform === "win32"
+      ? execSync(
+          `powershell -NoProfile -NonInteractive -Command "Add-Type -AssemblyName System.Security; ` +
+            `$b=[Convert]::FromBase64String('${keyBytes.toString("base64")}'); ` +
+            `$p=[System.Security.Cryptography.ProtectedData]::Protect($b,$null,` +
+            `[System.Security.Cryptography.DataProtectionScope]::CurrentUser); ` +
+            `[Convert]::ToBase64String($p)"`,
+          { stdio: ["pipe", "pipe", "pipe"] }
+        )
+          .toString()
+          .trim()
+      : keyBytes.toString("base64");
   const encryptedKey = Buffer.concat([
     Buffer.from("DPAPI", "ascii"),
     Buffer.from(protectedB64, "base64"),
