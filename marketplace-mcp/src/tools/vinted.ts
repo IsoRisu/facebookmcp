@@ -45,14 +45,15 @@ export function createVintedSearchHandler(client: VintedClient) {
         };
       }
 
+      // One compact line per listing: title, price, brand, condition, URL.
       const summary = result.listings
         .map(
           (l, i) =>
-            `${i + 1}. **${l.title}** — ${l.price}${l.brand ? ` | 🏷️ ${l.brand}` : ""}${l.condition ? ` | ${l.condition}` : ""}\n   🔗 ${l.url}`
+            `${i + 1}. ${l.title} — ${l.price}${l.brand ? ` | ${l.brand}` : ""}${l.condition ? ` | ${l.condition}` : ""} | ${l.url}`
         )
-        .join("\n\n");
+        .join("\n");
 
-      const text = `Found ${result.totalOnPage} Vinted.fi listings for "${args.query}" (showing ${result.listings.length}${args.page ? `, page ${args.page}` : ""}):\n\n${summary}`;
+      const text = `Found ${result.totalOnPage} Vinted.fi listings for "${args.query}" (showing ${result.listings.length}${args.page ? `, page ${args.page}` : ""}):\n${summary}`;
 
       return { content: [{ type: "text" as const, text }] };
     } catch (error) {

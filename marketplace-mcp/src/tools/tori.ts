@@ -56,14 +56,15 @@ export function createToriSearchHandler(client: ToriClient) {
         };
       }
 
+      // One compact line per listing: title, price, location, date, labels, URL.
       const summary = result.listings
         .map(
           (l, i) =>
-            `${i + 1}. **${l.title}** — ${l.price}\n   📍 ${l.location} | 🕐 ${l.postedDate}${l.labels.length ? " | " + l.labels.join(", ") : ""}\n   🔗 ${l.url}`
+            `${i + 1}. ${l.title} — ${l.price} | ${l.location} | ${l.postedDate}${l.labels.length ? " | " + l.labels.join(", ") : ""} | ${l.url}`
         )
-        .join("\n\n");
+        .join("\n");
 
-      const text = `Found ${result.numResults} Tori.fi listings for "${args.query}" (showing ${result.listings.length}, page ${result.currentPage}/${result.lastPage}):\n\n${summary}`;
+      const text = `Found ${result.numResults} Tori.fi listings for "${args.query}" (showing ${result.listings.length}, page ${result.currentPage}/${result.lastPage}):\n${summary}`;
 
       return { content: [{ type: "text" as const, text }] };
     } catch (error) {
@@ -104,7 +105,7 @@ export function createToriListingHandler(client: ToriClient) {
           : null,
         "",
         listing.imageUrls.length > 0
-          ? `**Images:** ${listing.imageUrls.length} photo(s)\n${listing.imageUrls.map((u, i) => `  ${i + 1}. ${u}`).join("\n")}`
+          ? `**Images:** ${listing.imageUrls.length} photo(s)\n${listing.imageUrls.slice(0, 3).map((u, i) => `  ${i + 1}. ${u}`).join("\n")}${listing.imageUrls.length > 3 ? `\n  +${listing.imageUrls.length - 3} more` : ""}`
           : null,
         "",
         `🔗 ${listing.url}`,

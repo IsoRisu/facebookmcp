@@ -28,7 +28,7 @@ export function createListingHandler(client: FacebookClient) {
           : null,
         "",
         listing.images.length > 0
-          ? `**Images:** ${listing.images.length} photo(s)\n${listing.images.map((u, i) => `  ${i + 1}. ${u}`).join("\n")}`
+          ? `**Images:** ${listing.images.length} photo(s)\n${listing.images.slice(0, 3).map((u, i) => `  ${i + 1}. ${u}`).join("\n")}${listing.images.length > 3 ? `\n  +${listing.images.length - 3} more` : ""}`
           : null,
         "",
         `🔗 ${listing.url}`,

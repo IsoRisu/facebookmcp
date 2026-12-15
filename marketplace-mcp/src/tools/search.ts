@@ -61,14 +61,15 @@ export function createSearchHandler(client: FacebookClient) {
         };
       }
 
+      // One compact line per listing: title, price, location, seller, URL.
       const summary = result.listings
         .map(
           (l, i) =>
-            `${i + 1}. **${l.title}** — ${l.price}\n   📍 ${l.location} | 👤 ${l.sellerName}${l.isPending ? " ⏳ PENDING" : ""}\n   🔗 ${l.url}`
+            `${i + 1}. ${l.title} — ${l.price} | ${l.location} | ${l.sellerName}${l.isPending ? " | PENDING" : ""} | ${l.url}`
         )
-        .join("\n\n");
+        .join("\n");
 
-      const text = `Found ${result.listings.length} listings for "${args.query}":\n\n${summary}${result.hasNextPage ? "\n\n_More results available._" : ""}`;
+      const text = `Found ${result.listings.length} listings for "${args.query}":\n${summary}${result.hasNextPage ? "\n\nMore results available — narrow the query or use search_location + a smaller radius." : ""}`;
 
       return {
         content: [{ type: "text" as const, text }],
