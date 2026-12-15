@@ -7,11 +7,15 @@
   "bin": {
     "marketplace-mcp": "dist/index.js"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
     "test": "node --import tsx/esm --test tests/*.test.ts",
+    "smoke": "node smoke-test.mjs",
     "capture-queries": "tsx scripts/capture-queries.ts"
   },
   "dependencies": {

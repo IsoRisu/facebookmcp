@@ -1,5 +1,7 @@
 # Marketplace MCP Server (Facebook + Tori.fi + Vinted.fi)
 
+[![CI](https://github.com/IsoRisu/facebookmcp/actions/workflows/ci.yml/badge.svg)](https://github.com/IsoRisu/facebookmcp/actions/workflows/ci.yml)
+
 An MCP server that provides access to three Finnish-market marketplaces: Facebook Marketplace (direct GraphQL API), Tori.fi, and Vinted.fi (SSR HTML parsing). No browser automation at runtime — cookies are read from Chrome and requests are made directly.
 
 ## How It Works
@@ -68,6 +70,13 @@ Get full details for a specific listing.
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `listing_id` | string | yes | Marketplace listing ID |
+
+### `search_location`
+Look up a city/town name to get coordinates for use with `search_listings`.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `query` | string | yes | Location query (e.g. `Dedham MA`, `Boston`) |
 
 ### Tori.fi tools
 
@@ -151,6 +160,12 @@ Runs the suite in `tests/` with Node's built-in test runner (`node --test` + tsx
 parser unit tests, cookie extraction against a fake Chrome user-data dir,
 rate limiter timing, monitor storage lifecycle (including the legacy fallback),
 and fetch-stubbed integration tests for all three marketplace clients.
+
+For a live end-to-end check against the real sites (needs `npm run build` first):
+
+```bash
+npm run smoke
+```
 
 ## Updating GraphQL Queries
 
