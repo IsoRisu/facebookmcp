@@ -29,6 +29,7 @@ All three share `src/auth.ts` cookie extraction (domain-parameterized), `src/uti
 - **Vinted cookie trap**: sending the logged-in auth cookies (`access_token_web`/`refresh_token_web`) makes Vinted serve a client-side `session-refresh` loader page instead of the SSR catalog — `VintedClient.loadCookies` filters those two out
 - **Vinted locale labels**: item alt text and detail-page labels are localized (Finnish `tuotemerkki:`/`kunto:`/`Ladattu` vs English `brand:`/`condition:`/`Uploaded`) — parsers accept both
 - **Tori state island**: search results live in a base64 React Query dehydrated state inside `<script type="application/json">`; if Tori changes the island format, `parseState` breaks
+- **Facebook ignores `count`**: the GraphQL `count` variable doesn't reliably cap results — `searchListings` slices client-side to enforce the documented `limit`
 - **Tori image variants**: each gallery photo appears at multiple widths (960w/1280w/1600w); detail parsing keeps only the largest variant per photo UUID
 
 ## Dependencies
