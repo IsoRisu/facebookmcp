@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { FacebookClient } from "./facebook/client.js";
@@ -36,6 +37,11 @@ import {
   createListMonitorsHandler,
 } from "./tools/monitor.js";
 
+// Single source of truth for the version: package.json. Works from both
+// dist/index.js and src/index.ts (same directory depth).
+const pkgRequire = createRequire(import.meta.url);
+const { version } = pkgRequire("../package.json") as { version: string };
+
 const clientOptions = {
   maxRequestsPerMinute: 3,
   chromeProfile: process.env.CHROME_PROFILE ?? "Default",
@@ -47,7 +53,7 @@ const vintedClient = new VintedClient(clientOptions);
 
 const server = new McpServer({
   name: "marketplace",
-  version: "1.1.0",
+  version,
 });
 
 // --- Facebook Marketplace tools ---

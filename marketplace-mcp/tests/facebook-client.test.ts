@@ -107,6 +107,44 @@ test("searchListings replays the GraphQL request and parses the response", async
   );
 });
 
+test("searchListings enforces limit when Facebook returns more edges", async (t) => {
+  withUserDataDir(t, makeFakeUserDataDir([["c_user", "42"]], ".facebook.com"));
+  (globalThis as any).fetch = async (url: string) => {
+    if (url === "https://www.facebook.com/marketplace/") {
+      return { ok: true, status: 200, statusText: "OK", text: async () => MARKETPLACE_HTML };
+    }
+    const edges = Array.from({ length: 5 }, (_, i) => ({
+      node: {
+        listing: {
+          id: `${i}`,
+          marketplace_listing_title: `Listing ${i}`,
+          listing_price: { formatted_amount: "$10" },
+        },
+      },
+    }));
+    const payload = {
+      data: {
+        marketplace_search: {
+          feed_units: { edges, page_info: { has_next_page: false, end_cursor: null } },
+        },
+      },
+    };
+    return { ok: true, status: 200, statusText: "OK", text: async () => JSON.stringify(payload) };
+  };
+
+  const client = new FacebookClient({ maxRequestsPerMinute: 10 });
+  const result = await client.searchListings({
+    query: "test",
+    latitude: 60.1,
+    longitude: 24.9,
+    radiusKm: 50,
+    limit: 2,
+  });
+
+  assert.equal(result.listings.length, 2, "limit must be enforced client-side");
+  assert.equal(result.hasNextPage, true, "sliced results should report more pages");
+});
+
 test("graphqlRequest rebuilds the session and retries once on 401", async (t) => {
   withUserDataDir(t, makeFakeUserDataDir([["c_user", "42"]], ".facebook.com"));
 

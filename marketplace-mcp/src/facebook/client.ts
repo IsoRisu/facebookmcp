@@ -223,7 +223,17 @@ export class FacebookClient {
   async searchListings(params: SearchParams): Promise<SearchResult> {
     const variables = buildSearchVariables(params);
     const data = await this.graphqlRequest(MARKETPLACE_SEARCH_DOC_ID, variables);
-    return parseSearchResponse(data);
+    const result = parseSearchResponse(data);
+    // Facebook doesn't always honor the `count` variable, so enforce the
+    // documented limit client-side.
+    if (result.listings.length > params.limit) {
+      return {
+        ...result,
+        listings: result.listings.slice(0, params.limit),
+        hasNextPage: true,
+      };
+    }
+    return result;
   }
 
   async getListingDetail(listingId: string): Promise<MarketplaceListingDetail> {
